@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoIntel | Pro Market Sentinel</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="pro-finance-theme">
+    <div class="glass-overlay"></div>
+    <div class="app-layout">
+        <header class="main-header">
+            <div class="branding">
+                <span class="logo-orb"></span>
+                <h1>CRYPTO.INTEL</h1>
+            </div>
+            <div class="market-summary" id="global-stats">
+                <div class="summary-item">MCAP: <span class="val loading">...</span></div>
+                <div class="summary-item">24H VOL: <span class="val loading">...</span></div>
+                <div class="summary-item">BTC DOM: <span class="val loading">...</span></div>
+            </div>
+            <div class="header-actions">
+                <button id="refresh-data" class="icon-btn">↻</button>
+                <div class="time-stamp" id="last-update">READY</div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="market-overview">
+                <div class="section-header">
+                    <h2>Market Performers</h2>
+                    <div class="view-options">
+                        <span class="active">TOP 10</span>
+                        <span>FAVORITES</span>
+                    </div>
+                </div>
+                <div class="asset-grid" id="asset-container">
+                    <!-- Assets will be dynamically loaded here -->
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+            </section>
+
+            <section class="intelligence-panel">
+                <div class="chart-box">
+                    <div class="chart-header">
+                        <div class="active-asset">
+                            <img id="detail-icon" src="" alt="">
+                            <h3 id="detail-name">Select an Asset</h3>
+                        </div>
+                        <div class="price-readout">
+                            <span id="detail-price">$0.00</span>
+                            <span id="detail-change" class="">0.00%</span>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="marketChart"></canvas>
+                    </div>
+                </div>
+                <div class="data-table-wrapper">
+                    <h3>Market Depth (Functional API Data)</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Asset</th>
+                                <th>Price</th>
+                                <th>24h Change</th>
+                                <th>Market Cap</th>
+                            </tr>
+                        </thead>
+                        <tbody id="market-table-body">
+                            <!-- Table rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                LIVE_FEED_ACTIVE
+            </div>
+            <p>DATA POOLED FROM COINGECKO API V3</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
